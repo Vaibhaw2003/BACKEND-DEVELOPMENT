@@ -1,43 +1,74 @@
-// mogodb installing , mongodb connection , schema , model , crud.
-//mongoose -- use for comunicate for two server node and dbms.
-// odm --- object document model.
-
 const express = require("express");
+const mongoose = require("mongoose");
 const app = express();
 
-const userModel = require('./usermodel');
+const userModel = require("./usermodel");
 
-app.get("/" , function(req , res ){
+app.use(express.json());
+
+// MongoDB Connection
+mongoose.connect("mongodb://127.0.0.1:27017/mydatabase")
+.then(() => console.log("MongoDB Connected"))
+.catch((err) => console.log("MongoDB Error:", err));
+
+// Home route
+app.get("/", (req, res) => {
     res.send("From backend server");
 });
 
-// thise is create rotes.-------
-app.get("/create" , async function(req , res ){
-   let craeted =  await userModel.create({
-        name : "harsh singh",
-        email : "harsh@gmail.com",
-        usename : "flutter video "
-    })
-    res.send(craeted);
+// CREATE
+app.get("/create", async (req, res) => {
+    try {
+        let created = await userModel.create({
+            name: "harsh singh",
+            email: "harsh@gmail.com",
+            username: "flutter video"
+        });
+
+        res.send(created);
+    } catch (err) {
+        res.status(500).send(err.message);
+    }
 });
 
-// thise is update routes.-------
-app.get("/update" ,async function(req , res ){
-    let userupdate = await userModel.findOneAndUpdate({name : "harsh singh"} , { name : "vaibhaw singh"}, { new : true});  // dono me name same hona chahiye but name ka value cahnge hona chahiye.
-    res.send(userupdate);
+// UPDATE
+app.put("/update", async (req, res) => {
+    try {
+        let userupdate = await userModel.findOneAndUpdate(
+            { name: "harsh singh" },
+            { name: "vaibhaw singh" },
+            { new: true }
+        );
+
+        res.send(userupdate);
+    } catch (err) {
+        res.status(500).send(err.message);
+    }
 });
 
-// thise is reade routes---------
-app.get("/read" ,async function(req , res ){
-  let reade =  await userModel.find();
-  res.send(reade);
+// READ
+app.get("/read", async (req, res) => {
+    try {
+        let users = await userModel.find();
+        res.send(users);
+    } catch (err) {
+        res.status(500).send(err.message);
+    }
 });
 
-// thise is delete routes--------
-app.get("/delete" ,async function(req , res ){
-    let userdelete = await userModel.findOneAndDelete({name : "harsh singh"});
-    res.send(userdelete)
-    
+// DELETE
+app.delete("/delete", async (req, res) => {
+    try {
+        let userdelete = await userModel.findOneAndDelete({
+            name: "harsh singh"
+        });
+
+        res.send(userdelete);
+    } catch (err) {
+        res.status(500).send(err.message);
+    }
 });
 
-app.listen(3000);
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
+});
