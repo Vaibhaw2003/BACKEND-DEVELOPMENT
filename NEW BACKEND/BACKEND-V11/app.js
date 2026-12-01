@@ -8,22 +8,22 @@ const app = express();
 const userModel = require('./usermodel');
 
 app.get("/" , function(req , res ){
-    res.send("vaibhaw singh")
+    res.send("From backend server");
 });
 
 // thise is create rotes.-------
 app.get("/create" , async function(req , res ){
    let craeted =  await userModel.create({
-        name : "juji singh",
-        email : "juji@gmail.com",
-        usename : "cc video "
+        name : "harsh singh",
+        email : "harsh@gmail.com",
+        usename : "flutter video "
     })
     res.send(craeted);
 });
 
 // thise is update routes.-------
 app.get("/update" ,async function(req , res ){
-    let userupdate = await userModel.findOneAndUpdate({name : "juji singh"} , { name : "harsh singh"}, { new : true});  // dono me name same hona chahiye but name ka value cahnge hona chahiye.
+    let userupdate = await userModel.findOneAndUpdate({name : "harsh singh"} , { name : "vaibhaw singh"}, { new : true});  // dono me name same hona chahiye but name ka value cahnge hona chahiye.
     res.send(userupdate);
 });
 
